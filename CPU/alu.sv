@@ -1,7 +1,7 @@
 // ALU module
 // The ALU performs arithmetic and logical operations on input values
 
-module alu (
+module ALU (
     
     input logic [31:0] a, //input val 1
     input logic [31:0] b, //input val 2

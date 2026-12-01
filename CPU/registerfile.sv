@@ -1,13 +1,13 @@
 // register file
 
-module register_file (
+module Register (
     input logic clk,
     // Write enable: Determines whether a write happens
     input logic we,
     // Register destination: Selects which of the registers to write
-    input logic [4:0] rd ,
+    input logic [4:0] rd,
     // Write data: The actual value to store
-    input logic [31:0] wd ,
+    input logic [31:0] wd,
     // Read source 1, selects the first register to read
     input logic [4:0] rs1,
     // Read source 2, selects the second register to read
@@ -20,6 +20,7 @@ module register_file (
     output logic [31:0] rd2
 
 );
+
 
 // 32 registers with 32 bit logic
 logic [31:0] registers [0:31];
