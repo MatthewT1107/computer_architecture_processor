@@ -33,6 +33,27 @@ logic [4:0] read_source_2;
 logic [31:0] read_data_1;
 logic [31:0] read_data_2;
 
+// Program Counter signals
+logic [31:0] PC_in;
+logic [31:0] PC_out;
+logic [31:0] Next_to_PC;
+logic [31:0] pc_target_address;
+
+// Assigning pc
+assign pc_target_address = {alu_out[31:1], 1'b0}; // target address is the alu output with the last bit set to 0
+assign PC_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
+
+// Control signals
+logic branch_taken;
+logic alu_force_add;
+logic PC_write_enable;  
+logic pc_sel;
+logic Sel_op1;
+logic Sel_op2;
+logic [1:0] rd_sel;
+logic we;
+
+
 // Assigning register signals to instruction bits
 assign register_dest = instruction[11:7];  // rd
 assign read_source_1 = instruction[19:15]; // rs1
@@ -70,5 +91,44 @@ Register register_inst (
     .rd1(read_data_1),
     .rd2(read_data_2)
 
+);
+
+Program_Counter pc_inst (
+    .clk(clk),
+    .reset(1'b0),
+    .PC_write_enable(PC_write_enable),
+    .PC_in(PC_in),
+    .PC_out(PC_out)
+);
+
+Program_counter pc_adder (
+    .from_PC(PC_out),
+    .Next_to_PC(Next_to_PC),
+);
+
+assign imem_address = PC_out; // instruction memory address is the current program counter value
+
+control_unit control_inst (
+    .clk(clk),
+    .reset(1'b0),
+    .instruction(instruction),
+    .branch_taken(branch_taken),
+    .PC_write_enable(PC_write_enable),
+    .IR_write_enable(IR_write_enable),
+    .alu_force_add(alu_force_add),
+    .pc_sel(pc_sel),
+    .Sel_op1(Sel_op1),
+    .Sel_op2(Sel_op2),
+    .rd_sel(rd_sel),
+    .we(register_we),
+    .dmem_wren(dmem_wren),
+);
+
+alu_control alu_control_inst (
+    .opcode(instruction[6:0]),
+    .funct3(instruction[14:12]),
+    .funct7(instruction[31:25]),
+    .alu_force_add(alu_force_add),
+    .alu_operation(alu_operation)
 );
 endmodule
