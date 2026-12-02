@@ -2,15 +2,16 @@
 
 module cpu (
     input logic clk,
+    input logic reset,
 
     output logic [31:0] imem_address,
     input logic [31:0] imem_data_out,
 
     output logic [2:0] funct3,
-    output logic [31:0] dmem_wren,
+    output logic dmem_wren,
     output logic [31:0] dmem_address,
     output logic [31:0] dmem_data_in,
-    output logic [31:0] dmem_data_out
+    input logic [31:0] dmem_data_out
 
 );
 // Internal signals
@@ -39,10 +40,6 @@ logic [31:0] PC_out;
 logic [31:0] Next_to_PC;
 logic [31:0] pc_target_address;
 
-// Assigning pc
-assign pc_target_address = {alu_out[31:1], 1'b0}; // target address is the alu output with the last bit set to 0
-assign PC_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
-
 // Control signals
 logic branch_taken;
 logic alu_force_add;
@@ -51,19 +48,11 @@ logic pc_sel;
 logic Sel_op1;
 logic Sel_op2;
 logic [1:0] rd_sel;
-logic we;
 
-
-// Assigning register signals to instruction bits
-assign register_dest = instruction[11:7];  // rd
-assign read_source_1 = instruction[19:15]; // rs1
-assign read_source_2 = instruction[24:20]; // rs2
-// 
-assign funct3 = instruction[14:12];
 
 Instruction_Register ir (
     .clk(clk),
-    .reset(1'b0),
+    .reset(reset),
     .IR_write_enable(IR_write_enable),
     .instruction_in(imem_data_out),
     .instruction_out(instruction)
@@ -95,22 +84,22 @@ Register register_inst (
 
 Program_Counter pc_inst (
     .clk(clk),
-    .reset(1'b0),
+    .reset(reset),
     .PC_write_enable(PC_write_enable),
     .PC_in(PC_in),
     .PC_out(PC_out)
 );
 
-Program_counter pc_adder (
+PC_Adder pc_adder (
     .from_PC(PC_out),
-    .Next_to_PC(Next_to_PC),
+    .Next_to_PC(Next_to_PC)
 );
 
 assign imem_address = PC_out; // instruction memory address is the current program counter value
 
 control_unit control_inst (
     .clk(clk),
-    .reset(1'b0),
+    .reset(reset),
     .instruction(instruction),
     .branch_taken(branch_taken),
     .PC_write_enable(PC_write_enable),
@@ -121,7 +110,7 @@ control_unit control_inst (
     .Sel_op2(Sel_op2),
     .rd_sel(rd_sel),
     .we(register_we),
-    .dmem_wren(dmem_wren),
+    .dmem_wren(dmem_wren)
 );
 
 alu_control alu_control_inst (
@@ -131,4 +120,38 @@ alu_control alu_control_inst (
     .alu_force_add(alu_force_add),
     .alu_operation(alu_operation)
 );
+
+
+// Assigning pc
+assign pc_target_address = {alu_result[31:1], 1'b0}; // target address is the alu output with the last bit set to 0
+assign PC_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
+
+// Assigning register signals to instruction bits
+assign register_dest = instruction[11:7];  // rd
+assign read_source_1 = instruction[19:15]; // rs1
+assign read_source_2 = instruction[24:20]; // rs2
+// For funct3's output to memory
+assign funct3 = instruction[14:12];
+
+
+// ALU Input Wiring
+// Sel_op[x] is a mux indicated by ?
+// Following ? Are the mux's 1 and 0 input
+assign alu_a = Sel_op1 ? PC_out : read_data_1; // read_data_1 = rs1v
+assign alu_b = Sel_op2 ? immediate : read_data_2; // read_data_2 = rs2v
+// Alu result
+assign dmem_address = alu_result;
+// rd_sel mux into write_data (rdv)
+always_comb begin
+    case (rd_sel)
+        2'b00: write_data = alu_result; 
+        2'b01: write_data = dmem_data_out;
+        2'b10: write_data = Next_to_PC;
+        2'b11: write_data = immediate;
+        default: write_data = 32'd0;
+    endcase
+end
+
+assign dmem_data_in = read_data_2;
+
 endmodule
