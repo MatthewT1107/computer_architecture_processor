@@ -1,5 +1,5 @@
 `include "memory/memory.sv"
-`include "cpu.sv"
+`include "CPU.sv"
 
 module top (
     input logic clk, 
@@ -44,7 +44,7 @@ module top (
     );
     
     memory #(
-        .IMEM_INIT_FILE_PREFIX  ("rv32i_test")
+        .IMEM_INIT_FILE_PREFIX  ("memory/rv32i_test")
     ) u1 (
         .clk            (clk), 
         .funct3         (funct3), 

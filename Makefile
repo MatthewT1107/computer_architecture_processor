@@ -1,4 +1,4 @@
-filename = src/top
+filename = CPU/top
 pcf_file = iceBlinkPico.pcf
 
 build:

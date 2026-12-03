@@ -2,9 +2,9 @@
 `include "alu.sv"
 `include "control.sv"
 `include "immgen.sv"
-`include "instruction_register.sv"
+`include "instructionregister.sv"
 `include "programcounter.sv"
-`include "register.sv"
+`include "registerfile.sv"
 
 module cpu (
     input logic clk,
@@ -159,7 +159,7 @@ end
 assign dmem_data_in = read_data_2;
 
 // Branch logic
-assign pc_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
+assign PC_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
 
 always_comb begin
     case (instruction[14:12]) // funct3 used to determine branch type
