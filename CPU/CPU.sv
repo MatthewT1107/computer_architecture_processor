@@ -155,3 +155,20 @@ end
 assign dmem_data_in = read_data_2;
 
 endmodule
+
+
+// Branch logic
+assign pc_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
+
+always_comb begin
+    case (instruction[14:12]) // funct3 used to determine branch type
+        3'b000: branch_taken  = (read_data_1 == read_data_2); //  gives 1 for beq branch if equal
+        3'b001: branch_taken = (read_data_1 != read_data_2); // bne branch if not equal
+        3'b100: branch_taken = ($signed(read_data_1) < $signed(read_data_2)); // blt branch if less than ($signed tells System Verilog to treat the 32 bits as a two's complement number, so most significant bit is the sign bit)
+        3'b101: branch_taken = ($signed(read_data_1) >= $signed(read_data_2)); // bge branch if greater than or equal to 
+        3'b110: branch_taken = (read_data_1 < read_data_2); // bltu branch if less than 
+        3'b111: branch_taken = (read_data_1 >= read_data_2); // bgeu branch if greater than or equal to
+        default: branch_taken = 1'b0; // for all other instructions, branch_taken is 0
+
+    endcase
+end

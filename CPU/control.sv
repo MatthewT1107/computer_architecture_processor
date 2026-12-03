@@ -4,7 +4,7 @@ module control_unit (
     input logic clk,
     input logic reset,
     input logic [31:0] instruction,
-    input logic branch_taken, // branch_taken signal from ALU
+    input logic branch_taken, // branch_taken signal from ALU ( if rs1  and rs2 satisfy branch condition, then branch_taken = 1/ jump to target,  otherwise 0/ continue)
     output logic PC_write_enable, // write enable for program counter
     output logic IR_write_enable, // write enable for instruction register
     output logic alu_force_add, // force ALU to add for PC update
@@ -135,7 +135,7 @@ always_comb begin
         end
         BRANCH: begin
                 PC_write_enable = 1'b1;
-                pc_sel = branch_taken;
+                pc_sel = branch_taken; // if branch is taken, jump to target address, else continue to next instruction
         end
         default: ; 
     endcase
