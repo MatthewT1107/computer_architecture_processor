@@ -1,10 +1,10 @@
 // top level cpu module
-include "alu.sv"
-include "control.sv"
-include "immgen.sv"
-include "instruction_register.sv"
-include "programcounter.sv"
-include "register.sv"
+`include "alu.sv"
+`include "control.sv"
+`include "immgen.sv"
+`include "instruction_register.sv"
+`include "programcounter.sv"
+`include "register.sv"
 
 module cpu (
     input logic clk,
@@ -129,7 +129,6 @@ alu_control alu_control_inst (
 
 // Assigning pc
 assign pc_target_address = {alu_result[31:1], 1'b0}; // target address is the alu output with the last bit set to 0
-assign PC_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
 
 // Assigning register signals to instruction bits
 assign register_dest = instruction[11:7];  // rd
