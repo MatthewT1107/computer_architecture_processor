@@ -154,9 +154,6 @@ end
 
 assign dmem_data_in = read_data_2;
 
-endmodule
-
-
 // Branch logic
 assign pc_in = pc_sel ? pc_target_address : Next_to_PC; // if pc_sel is true, use target address else use next pc
 
@@ -172,3 +169,5 @@ always_comb begin
 
     endcase
 end
+
+endmodule
