@@ -108,7 +108,7 @@ always_comb begin
     pc_sel = 1'b0;
     rd_sel = 2'b00;
     we = 1'b0;  
-    dmem_wren = 1'b0;
+    dmem_wren = 1'b0; 
 
     case (state)
         FETCH2: IR_write_enable = 1'b1; 

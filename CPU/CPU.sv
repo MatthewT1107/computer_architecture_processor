@@ -1,4 +1,10 @@
 // top level cpu module
+include "alu.sv"
+include "control.sv"
+include "immgen.sv"
+include "instruction_register.sv"
+include "programcounter.sv"
+include "register.sv"
 
 module cpu (
     input logic clk,
@@ -48,7 +54,6 @@ logic pc_sel;
 logic Sel_op1;
 logic Sel_op2;
 logic [1:0] rd_sel;
-
 
 Instruction_Register ir (
     .clk(clk),
