@@ -1,19 +1,90 @@
-VCD info: dumpfile cpu_tb.vcd opened for output.
 WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
          Time: 0  Scope: cpu_tb.mem
 WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
          Time: 0  Scope: cpu_tb.mem
 WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
          Time: 0  Scope: cpu_tb.mem
-Test 1: ADDI x1, x0, 10 PASSED: got 0000000a
-Test 2: ADDI x2, x0, 5 PASSED: got 00000005
-Test 3: ADD x3, x1, x2 PASSED: got 0000000f
-Test 4: SUB x4, x1, x2 PASSED: got 00000005
-Test 5: SW x3, 256(x0) (byte 0 in data memory) PASSED: got 0000000f
-Test 6: LW x5, 256(x0) PASSED: got 0000000f
-Test 7: BEQ x1, x1, +8 (skips next instruction) PASSED: got 00000000
-Test 8: JAL x7, +8 (link = address of next instruction) PASSED: got 00001024
-Test 9: JAL skipped x8 update PASSED: got 00000000
-Test 10: LUI x9, 0x12345 PASSED: got 12345000
-All tests completed.
-cpu_tb.sv:105: $finish called at 1041000 (1ps)
+  pc=00001000 instr=fedcc0b7
+  pc=00001004 instr=a9808093
+  pc=00001008 instr=0040d113
+  pc=0000100c instr=4040d193
+  pc=00001010 instr=fff1c213
+  pc=00001014 instr=00200293
+  pc=00001018 instr=00428333
+  pc=0000101c instr=404303b3
+  pc=00001020 instr=00521433
+  pc=00001024 instr=00746493
+  pc=00001028 instr=12345517
+  pc=0000102c instr=0041a5b3
+  pc=00001030 instr=0041b633
+  pc=00001034 instr=028006ef
+  pc=0000105c instr=00068767
+  pc=00001038 instr=00a00793
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001040 instr=fff78793
+  pc=00001044 instr=ff9ff86f
+  pc=0000103c instr=00078663
+  pc=00001048 instr=0041e463
+  pc=0000104c instr=0041ca63
+  pc=00001060 instr=0c000893
+  pc=00001064 instr=ff100e23
+  pc=00001068 instr=ff100ea3
+  pc=0000106c instr=ff100f23
+  pc=00001070 instr=ff100fa3
+  pc=00001074 instr=ffc02903
+  pc=00001078 instr=ff402983
+  pc=0000107c instr=ffc01a03
+  pc=00001080 instr=ffc05a83
+  pc=00001084 instr=ffc00b03
+  pc=00001088 instr=ffc04b83
+PASS x1  lui/addi = fedcba98
+PASS x2  srli = 0fedcba9
+PASS x3  srai = ffedcba9
+PASS x4  xori -1 = 00123456
+PASS x5  addi = 00000002
+PASS x6  add = 00123458
+PASS x7  sub = 00000002
+PASS x8  sll = 0048d158
+PASS x9  ori = 0048d15f
+PASS x10 auipc = 12346028
+PASS x11 slt = 00000001
+PASS x12 sltu = 00000000
+PASS x13 jal link = 00001038
+PASS x14 jalr link = 00001060
+PASS x15 loop count = 00000000
+PASS x16 jal link = 00001048
+PASS x17 addi = 000000c0
+PASS x18 lw = c0c0c0c0
+PASS x20 lh = ffffc0c0
+PASS x21 lhu = 0000c0c0
+PASS x22 lb = ffffffc0
+PASS x23 lbu = 000000c0
+ALL CHECKS PASSED
+cpu_tb.sv:105: $finish called at 3096000 (1ps)
