@@ -1,0 +1,19 @@
+VCD info: dumpfile cpu_tb.vcd opened for output.
+WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
+         Time: 0  Scope: cpu_tb.mem
+WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
+         Time: 0  Scope: cpu_tb.mem
+WARNING: ./memory/memory.sv:324: value is unhandled for priority or unique case statement
+         Time: 0  Scope: cpu_tb.mem
+Test 1: ADDI x1, x0, 10 PASSED: got 0000000a
+Test 2: ADDI x2, x0, 5 PASSED: got 00000005
+Test 3: ADD x3, x1, x2 PASSED: got 0000000f
+Test 4: SUB x4, x1, x2 PASSED: got 00000005
+Test 5: SW x3, 256(x0) (byte 0 in data memory) PASSED: got 0000000f
+Test 6: LW x5, 256(x0) PASSED: got 0000000f
+Test 7: BEQ x1, x1, +8 (skips next instruction) PASSED: got 00000000
+Test 8: JAL x7, +8 (link = address of next instruction) PASSED: got 00001024
+Test 9: JAL skipped x8 update PASSED: got 00000000
+Test 10: LUI x9, 0x12345 PASSED: got 12345000
+All tests completed.
+cpu_tb.sv:105: $finish called at 1041000 (1ps)

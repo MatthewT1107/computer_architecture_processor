@@ -24,6 +24,10 @@ module Register (
 
 // 32 registers with 32 bit logic
 logic [31:0] registers [0:31];
+// start every register at 0 for simulation 
+initial begin
+    for (int i = 0; i < 32; i++) registers[i] = 32'd0;
+end
 
 // Read rs1 and rs2 and output their values to rd1 and rs2
 always_comb begin
